@@ -31,7 +31,9 @@ const G = {
   stats: { turns: 0, kills: 0, heals: 0 },
 };
 
-const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+// ?fast=1 speeds every animation up (demo/testing); normal play is 1x.
+const SPEED = params.get('fast') === '1' ? 0.12 : 1;
+const sleep = (ms) => new Promise((res) => setTimeout(res, ms * SPEED));
 const clamp = E.clamp;
 
 function log(msg) {
@@ -461,14 +463,37 @@ function seizeTile() {
 
 // ---- Drawing: battle -----------------------------------------------------
 
+// Static terrain is cached on an offscreen canvas (rebuilt per map) so
+// each frame only paints overlays, units and UI — smooth even on a
+// software-rendered canvas.
+let tileCache = null, tileCacheKey = '';
+function cachedTiles(b) {
+  const key = b.map.name;
+  if (tileCache && tileCacheKey === key) return tileCache;
+  tileCache = document.createElement('canvas');
+  tileCache.width = R.W; tileCache.height = R.H;
+  const c = tileCache.getContext('2d');
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+    R.drawTile(c, b.map.rows[y][x], x, y, 0);
+  }
+  tileCacheKey = key;
+  return tileCache;
+}
+
 function drawBoard() {
   const b = G.battle;
   ctx.save();
   if (G.shake > 0) ctx.translate((rng.next() - 0.5) * G.shake, (rng.next() - 0.5) * G.shake);
   // Board frame.
   R.panel(ctx, R.OX - 8, R.OY - 8, R.BW + 16, R.BH + 16, '#241a12');
-  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
-    R.drawTile(ctx, b.map.rows[y][x], x, y, G.time);
+  ctx.drawImage(cachedTiles(b), 0, 0);
+  // Animated seize-point pulse over the cached tile.
+  const seize = seizeTile();
+  if (seize) {
+    const { cx, cy } = R.tileCenter(seize.x, seize.y);
+    ctx.strokeStyle = `rgba(255,217,138,${0.5 + 0.4 * Math.sin(G.time * 3)})`;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.arc(cx, cy, 23 + Math.sin(G.time * 3) * 2.5, 0, Math.PI * 2); ctx.stroke();
   }
   // Range overlays under the units.
   if ((G.mode === 'move' || G.mode === 'canto') && G.range && G.selected) {
@@ -1060,8 +1085,11 @@ window.addEventListener('keydown', (ev) => {
 
 // ---- Frame loop ------------------------------------------------------------
 
+let frameCount = 0;
 function frame(now) {
   G.time = now / 1000;
+  // In fast (demo/test) mode, paint every 8th frame so timers run freely.
+  if (SPEED < 1 && (frameCount++ % 8 !== 0)) { requestAnimationFrame(frame); return; }
   if (G.shake > 0) G.shake = Math.max(0, G.shake - 0.6);
   G.buttons = [];
   R.drawBackdrop(ctx, G.time);

@@ -34,27 +34,27 @@ export function triangleBonus(attFamily, defFamily) {
 export const CLASSES = {
   blade: {
     title: 'Oathblade', family: 'edge', moveType: 'foot', range: [1, 1],
-    hp: 24, atk: 9, def: 6, spd: 8, skl: 9, mov: 5, weapon: 'Oath Edge',
+    hp: 26, atk: 10, def: 6, spd: 8, skl: 9, mov: 5, weapon: 'Oath Edge',
     desc: 'Balanced sword arm. Beats Haft, fears Point.',
     growth: { hp: 70, atk: 55, def: 40, spd: 55, skl: 60 },
   },
   lancer: {
     title: 'Ash Lancer', family: 'point', moveType: 'horse', range: [1, 1],
-    hp: 26, atk: 10, def: 7, spd: 7, skl: 7, mov: 7, weapon: 'Cinder Lance',
+    hp: 27, atk: 11, def: 7, spd: 7, skl: 7, mov: 7, weapon: 'Cinder Lance',
     desc: 'Fast cavalry. Beats Edge, fears Haft. Can move after attacking.',
     growth: { hp: 75, atk: 55, def: 45, spd: 50, skl: 45 },
     canto: true,
   },
   archer: {
     title: 'Thorn Archer', family: 'bow', moveType: 'foot', range: [2, 3],
-    hp: 20, atk: 9, def: 4, spd: 9, skl: 11, mov: 5, weapon: 'Thornbow',
+    hp: 21, atk: 10, def: 4, spd: 9, skl: 11, mov: 5, weapon: 'Thornbow',
     desc: 'Range 2-3. Triple damage to flyers. Cannot counter up close.',
     growth: { hp: 55, atk: 50, def: 30, spd: 60, skl: 70 },
     antiFlyer: true,
   },
   mage: {
     title: 'Embermage', family: 'tome', moveType: 'foot', range: [1, 2],
-    hp: 19, atk: 11, def: 3, spd: 7, skl: 9, mov: 5, weapon: 'Ember Tome',
+    hp: 20, atk: 12, def: 3, spd: 7, skl: 9, mov: 5, weapon: 'Ember Tome',
     desc: 'Magic ignores half of defence. Fragile.',
     growth: { hp: 50, atk: 65, def: 25, spd: 50, skl: 55 },
     magic: true,
@@ -68,7 +68,7 @@ export const CLASSES = {
   },
   skyrider: {
     title: 'Skyrider', family: 'point', moveType: 'fly', range: [1, 1],
-    hp: 22, atk: 9, def: 5, spd: 11, skl: 9, mov: 7, weapon: 'Gale Spear',
+    hp: 24, atk: 10, def: 5, spd: 11, skl: 9, mov: 7, weapon: 'Gale Spear',
     desc: 'Flies over any terrain. Bows deal triple damage to her.',
     growth: { hp: 60, atk: 50, def: 35, spd: 70, skl: 60 },
     flyer: true, canto: true,
@@ -101,7 +101,7 @@ export const CLASSES = {
   },
   warden: {
     title: 'Gate Warden', family: 'point', moveType: 'foot', range: [1, 1],
-    hp: 34, atk: 11, def: 10, spd: 3, skl: 6, mov: 4, weapon: 'Gate Pike',
+    hp: 32, atk: 11, def: 8, spd: 3, skl: 6, mov: 4, weapon: 'Gate Pike',
     desc: 'Armoured wall of a soldier. Bring magic or Haft.',
     growth: { hp: 85, atk: 55, def: 65, spd: 20, skl: 40 },
   },

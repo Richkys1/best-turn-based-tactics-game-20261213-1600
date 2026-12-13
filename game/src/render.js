@@ -26,12 +26,11 @@ export function roundRect(ctx, x, y, w, h, r) {
 }
 
 export function panel(ctx, x, y, w, h, fill = PAL.panel) {
-  ctx.save();
-  ctx.shadowColor = 'rgba(0,0,0,0.45)';
-  ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
+  // Cheap offset shadow (shadowBlur is very slow in software rendering).
+  roundRect(ctx, x, y + 4, w, h, 10);
+  ctx.fillStyle = 'rgba(0,0,0,0.40)'; ctx.fill();
   roundRect(ctx, x, y, w, h, 10);
   ctx.fillStyle = fill; ctx.fill();
-  ctx.restore();
   roundRect(ctx, x, y, w, h, 10);
   ctx.strokeStyle = 'rgba(232,163,61,0.55)'; ctx.lineWidth = 1.5; ctx.stroke();
   roundRect(ctx, x + 3, y + 3, w - 6, h - 6, 8);
@@ -60,10 +59,17 @@ export function wrapText(ctx, str, x, y, maxW, size = 15, color = PAL.parchment,
   return cy;
 }
 
+let backdropCache = null;
 export function drawBackdrop(ctx, time) {
-  const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#1d2b33'); g.addColorStop(0.55, '#24343a'); g.addColorStop(1, '#171d20');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  if (!backdropCache) {
+    backdropCache = document.createElement('canvas');
+    backdropCache.width = W; backdropCache.height = H;
+    const c = backdropCache.getContext('2d');
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#1d2b33'); g.addColorStop(0.55, '#24343a'); g.addColorStop(1, '#171d20');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+  }
+  ctx.drawImage(backdropCache, 0, 0);
   // Drifting embers over the whole scene.
   for (let i = 0; i < 42; i++) {
     const ex = (tileHash(i, 7) * W + time * (6 + tileHash(i, 8) * 14)) % W;
@@ -531,12 +537,10 @@ export function drawButton(ctx, b, hover) {
   const { x, y, w, h, label, sub, disabled, primary } = b;
   ctx.save();
   if (disabled) ctx.globalAlpha = 0.45;
-  const g = ctx.createLinearGradient(0, y, 0, y + h);
-  if (primary) { g.addColorStop(0, '#e8a33d'); g.addColorStop(1, '#c47a24'); }
-  else if (hover) { g.addColorStop(0, '#57432c'); g.addColorStop(1, '#42321f'); }
-  else { g.addColorStop(0, '#453521'); g.addColorStop(1, '#33271a'); }
   roundRect(ctx, x, y, w, h, 9);
-  ctx.fillStyle = g; ctx.fill();
+  ctx.fillStyle = primary ? '#d98f2e' : hover ? '#4c3a26' : '#3b2c1c'; ctx.fill();
+  roundRect(ctx, x, y, w, h / 2, 9);
+  ctx.fillStyle = 'rgba(255,243,214,0.10)'; ctx.fill();
   ctx.strokeStyle = primary ? '#ffd98a' : 'rgba(232,163,61,0.6)';
   ctx.lineWidth = 1.6; ctx.stroke();
   text(ctx, label, x + w / 2, y + h / 2 - (sub ? 9 : 0), 17,
