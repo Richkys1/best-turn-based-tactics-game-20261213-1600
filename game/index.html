@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Tactics — a turn-based tactics campaign</title>
+<meta name="description" content="Six heroes, three maps, one road home through the ash. A complete turn-based tactics game: grid movement, weapon triangle, combat forecast, terrain, level-ups and enemy AI.">
+<style>
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: #141a1d radial-gradient(1100px 620px at 50% 38%, #24343a 0%, #141a1d 70%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  #wrap { padding: 12px; }
+  canvas {
+    display: block; width: min(1280px, 97vw); height: auto;
+    border-radius: 12px; box-shadow: 0 18px 60px rgba(0,0,0,0.6);
+    cursor: pointer; touch-action: manipulation;
+  }
+  p.foot {
+    color: #9a8a6a; text-align: center; margin: 10px 0 2px; font-size: 14px;
+  }
+  p.foot b { color: #e8a33d; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720" aria-label="Emberfall Tactics game board"></canvas>
+  <p class="foot"><b>Emberfall Tactics</b> — click a hero, blue is movement, red is weapon reach.
+  Keys: arrows/WASD, Enter, Esc, Tab, E end turn, H help, M mute.</p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
